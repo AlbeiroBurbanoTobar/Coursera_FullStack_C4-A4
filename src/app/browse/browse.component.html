@@ -1,0 +1,89 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Laboratorio modulo 4" colSpan="2"></Label>
+
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="page__content p-20">
+    <Label class="h1 m-b-10" text="Capacidades nativas y pruebas"></Label>
+    <Label
+      class="course-meta m-b-15"
+      text="Esta pantalla concentra las evidencias del modulo 4: Firebase Messaging, Toast, social-share, camera y Google Maps."
+      textWrap="true"
+    ></Label>
+
+    <StackLayout class="course-card">
+      <Label class="h2 m-b-5" text="Firebase Cloud Messaging"></Label>
+      <Label class="course-meta m-b-10" [text]="firebaseStatus" textWrap="true"></Label>
+      <Label class="course-meta m-b-5" text="Token asignado"></Label>
+      <Label class="lab-token m-b-10" [text]="firebaseToken" textWrap="true"></Label>
+      <Button text="Refrescar token Firebase" class="btn btn-primary m-b-10" (tap)="onRefreshTokenTap()"></Button>
+      <Label
+        class="course-meta"
+        text="Recuerda agregar tus archivos google-services.json y GoogleService-Info.plist reales para obtener el token desde tu proyecto Firebase."
+        textWrap="true"
+      ></Label>
+    </StackLayout>
+
+    <StackLayout class="course-card">
+      <Label class="h2 m-b-5" text="Notificaciones entrantes"></Label>
+      <Label
+        class="course-meta m-b-10"
+        text="Cuando llegue una notificacion FCM en primer plano, la app mostrara un Toast automaticamente."
+        textWrap="true"
+      ></Label>
+
+      <StackLayout *ngIf="notifications.length === 0">
+        <Label class="course-meta" text="Aun no se recibieron notificaciones en esta sesion."></Label>
+      </StackLayout>
+
+      <StackLayout *ngFor="let notification of notifications" class="lab-notification">
+        <Label class="h2 m-b-5" [text]="notification.title"></Label>
+        <Label class="course-meta m-b-5" [text]="notification.body" textWrap="true"></Label>
+        <Label class="course-meta" [text]="notification.receivedAt"></Label>
+      </StackLayout>
+    </StackLayout>
+
+    <StackLayout class="course-card">
+      <Label class="h2 m-b-10" text="Social Share"></Label>
+      <Button text="Compartir texto" class="btn btn-outline m-b-10" (tap)="onShareTextTap()"></Button>
+      <Button text="Tomar fotografia" class="btn btn-primary m-b-10" (tap)="onTakePictureTap()"></Button>
+      <Label class="course-meta m-b-10" [text]="cameraStatus" textWrap="true"></Label>
+
+      <Image
+        *ngIf="capturedImage"
+        [src]="capturedImage"
+        class="lab-preview-image m-b-10"
+        stretch="aspectFit"
+      ></Image>
+
+      <Button
+        text="Compartir imagen tomada con camara"
+        class="btn btn-outline"
+        [isEnabled]="!!capturedImage"
+        (tap)="onShareImageTap()"
+      ></Button>
+    </StackLayout>
+
+    <StackLayout class="course-card">
+      <Label class="h2 m-b-5" text="Google Maps"></Label>
+      <Label
+        class="course-meta m-b-10"
+        text="Mapa configurado para mostrar un marker de referencia. Reemplaza las API keys placeholder por las tuyas antes de compilar en dispositivo."
+        textWrap="true"
+      ></Label>
+
+      <MapView
+        height="240"
+        [lat]="mapCenter.lat"
+        [lng]="mapCenter.lng"
+        [zoom]="mapCenter.zoom"
+        (ready)="onMapReady($event)"
+      ></MapView>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

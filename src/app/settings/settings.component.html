@@ -1,0 +1,42 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Settings" colSpan="2"></Label>
+
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="page__content p-20">
+    <Label class="h1 m-b-10" text="Perfil y conexion API"></Label>
+    <Label
+      class="course-meta m-b-10"
+      text="El nombre de usuario y la URL de ngrok se guardan en AppSettings."
+      textWrap="true"
+    ></Label>
+
+    <Label class="h2 m-b-5" text="Nombre de usuario"></Label>
+    <TextField
+      [(ngModel)]="username"
+      hint="Ej: Ana Mobile"
+      class="input input-border m-b-15"
+    ></TextField>
+
+    <Label class="h2 m-b-5" text="URL de ngrok / API"></Label>
+    <TextField
+      [(ngModel)]="apiBaseUrl"
+      hint="Ej: https://mi-api.ngrok-free.app"
+      class="input input-border m-b-15"
+      autocorrect="false"
+      autocapitalizationType="none"
+    ></TextField>
+
+    <Button text="Guardar configuracion" class="btn btn-primary" (tap)="onSaveTap()"></Button>
+
+    <Label *ngIf="saveMessage" class="settings-success m-t-10" [text]="saveMessage"></Label>
+
+    <Label class="course-meta m-t-15" [text]="'Usuario actual: ' + username"></Label>
+    <Label class="course-meta" [text]="'API actual: ' + apiBaseUrl" textWrap="true"></Label>
+  </StackLayout>
+</ScrollView>

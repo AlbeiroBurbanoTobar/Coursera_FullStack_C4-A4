@@ -1,0 +1,37 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Favoritos" colSpan="2"></Label>
+
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout rows="*" class="page__content" (loaded)="onPageLoaded()">
+  <StackLayout *ngIf="favorites.length === 0" class="p-20">
+    <Label class="page__content-icon fas" text="&#xf005;"></Label>
+    <Label
+      class="page__content-placeholder"
+      text="Aun no tienes favoritos. Marca cursos con la estrella en Busqueda."
+      textWrap="true"
+    ></Label>
+  </StackLayout>
+
+  <ListView *ngIf="favorites.length > 0" [items]="favorites" class="list-group">
+    <ng-template let-course="item">
+      <StackLayout class="search-card">
+        <FlexboxLayout justifyContent="space-between" alignItems="center" class="m-b-5">
+          <Label class="h2 search-card__title" [text]="course.title"></Label>
+          <Label class="search-card__category" [text]="course.category"></Label>
+        </FlexboxLayout>
+
+        <Label class="course-meta m-b-10" [text]="'Nivel: ' + course.level + ' | ' + course.duration"></Label>
+
+        <FlexboxLayout justifyContent="space-between" alignItems="center">
+          <Button text="Leer ahora" class="btn btn-primary" (tap)="onReadNowTap(course)"></Button>
+          <Label class="fas search-action-icon search-action-icon--favorite" text="&#xf2ed;" (tap)="onRemoveFavoriteTap(course)"></Label>
+        </FlexboxLayout>
+      </StackLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>

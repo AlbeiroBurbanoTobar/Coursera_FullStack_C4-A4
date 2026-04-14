@@ -1,0 +1,164 @@
+@import '@nativescript/theme/core';
+@import '@nativescript/theme/default';
+
+// Place any CSS rules you want to apply on both iOS and Android here.
+// This is where the vast majority of your CSS code goes.
+
+// Font icon class
+.fab {
+  font-family: 'Font Awesome 5 Brands', 'fa-brands-400';
+  font-weight: 400;
+}
+
+.fas {
+  font-family: 'Font Awesome 5 Free', 'fa-solid-900';
+  font-weight: 900;
+}
+
+.far {
+  font-family: 'Font Awesome 5 Free', 'fa-regular-400';
+  font-weight: 400;
+}
+
+// Common page class
+.page__content {
+  &-icon,
+  &-placeholder {
+    color: const(grey);
+    font-size: 20;
+    vertical-align: center;
+    horizontal-align: center;
+  }
+
+  &-icon {
+    font-size: 72;
+    vertical-align: top;
+    margin-top: 20%;
+  }
+}
+
+// Drawer navigation custom styles
+.nt-drawer__header-image {
+  color: const(grey);
+}
+
+.course-card {
+  background-color: #ffffff;
+  border-radius: 12;
+  padding: 14;
+  margin-bottom: 12;
+}
+
+.course-meta {
+  color: #5f6368;
+  font-size: 13;
+}
+
+.course-tag {
+  background-color: #eef3ff;
+  color: #2f3b52;
+  padding: 4 8;
+  margin-right: 6;
+  margin-bottom: 6;
+  border-radius: 10;
+  font-size: 12;
+}
+
+.course-badge {
+  color: #8b8f97;
+  font-weight: 600;
+}
+
+.course-badge--active {
+  color: #0f9d58;
+}
+
+.course-stats {
+  padding: 12;
+  margin-top: 10;
+  margin-bottom: 10;
+  border-radius: 12;
+}
+
+.course-stats__value {
+  font-size: 24;
+  font-weight: 700;
+  text-align: center;
+}
+
+.course-stats__label {
+  font-size: 12;
+  text-align: center;
+  color: #5f6368;
+}
+
+.course-android-tip {
+  font-size: 13;
+  color: #0f5132;
+}
+
+.validation-error {
+  color: #b3261e;
+  font-size: 12;
+}
+
+.search-card {
+  background-color: #ffffff;
+  margin: 8 12;
+  padding: 12;
+  border-radius: 12;
+  border-width: 1;
+  border-color: #e4e7ec;
+}
+
+.search-card__title {
+  font-size: 17;
+}
+
+.search-card__category {
+  background-color: #e6f4ea;
+  color: #137333;
+  border-radius: 10;
+  padding: 2 10;
+  font-size: 12;
+  font-weight: 700;
+}
+
+.search-action-icon {
+  color: #3562b6;
+  font-size: 18;
+  margin-left: 12;
+  padding: 4;
+}
+
+.search-action-icon--favorite {
+  color: #f57c00;
+}
+
+.settings-success {
+  color: #0f9d58;
+  font-size: 13;
+}
+
+.lab-token {
+  background-color: #f8f9fb;
+  border-radius: 10;
+  border-width: 1;
+  border-color: #dde3ea;
+  color: #243447;
+  font-size: 12;
+  padding: 10;
+}
+
+.lab-notification {
+  background-color: #f6f9ff;
+  border-radius: 10;
+  padding: 10;
+  margin-top: 8;
+}
+
+.lab-preview-image {
+  height: 220;
+  border-radius: 12;
+  background-color: #f6f8fb;
+}

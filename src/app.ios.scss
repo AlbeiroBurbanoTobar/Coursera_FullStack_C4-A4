@@ -1,0 +1,16 @@
+// Import common styles
+@import 'app-common';
+
+// Place any CSS rules you want to apply only on iOS here
+
+.courses-hero {
+  color: #00695c;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.platform-highlight {
+  background-color: #e8f7f3;
+  border-width: 1;
+  border-color: #a7d9cf;
+}

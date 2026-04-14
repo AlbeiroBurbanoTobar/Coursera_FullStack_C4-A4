@@ -1,0 +1,14 @@
+<StackLayout class="course-card">
+  <Label class="h2 m-b-5" [text]="course.title"></Label>
+  <Label class="course-meta m-b-10" [text]="'Nivel: ' + course.level + ' | Duracion: ' + course.duration"></Label>
+
+  <FlexboxLayout flexWrap="wrap" class="m-b-10">
+    <Label *ngFor="let topic of course.topics" class="course-tag" [text]="topic"></Label>
+  </FlexboxLayout>
+
+  <Label
+    class="course-badge"
+    [class.course-badge--active]="course.enrolled"
+    [text]="course.enrolled ? 'Estado: Inscrito' : 'Estado: Disponible'"
+  ></Label>
+</StackLayout>

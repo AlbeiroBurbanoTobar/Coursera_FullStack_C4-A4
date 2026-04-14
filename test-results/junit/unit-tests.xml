@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<testsuite name="WebKit 537.36 (Windows 32)" package="mobilecourse" timestamp="2026-04-14T21:11:23" id="0" hostname="Sr_Feudal" tests="3" errors="0" failures="0" time="0.012">
+  <properties>
+    <property name="browser.fullName" value="Mozilla/5.0 (win32) AppleWebKit/537.36 (KHTML, like Gecko) jsdom/26.1.0"/>
+  </properties>
+  <testcase name="readNowReducer should add a course to the read now list" time="0.006" classname=".readNowReducer"/>
+  <testcase name="readNowReducer should ignore duplicate courses by id" time="0.005" classname=".readNowReducer"/>
+  <testcase name="readNowReducer should return the initial state when the action is unknown" time="0.001" classname=".readNowReducer"/>
+  <system-out>
+    <![CDATA[
+]]>
+  </system-out>
+  <system-err/>
+</testsuite>

@@ -1,0 +1,36 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Bienvenida" colSpan="2"></Label>
+
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="page__content p-20">
+    <Image src="~/images/welcome-mobile.png" height="220" stretch="aspectFit" class="m-b-15"></Image>
+    <Label class="h1 m-b-10" text="Desarrollo de Aplicaciones Mobile Multiplataforma"></Label>
+    <Label
+      class="course-meta m-b-15"
+      text="Explora listados, detalle de cursos, formularios interactivos, animaciones y gestos."
+      textWrap="true"
+    ></Label>
+
+    <Button text="Ir a busqueda de cursos" class="btn btn-primary m-b-15" (tap)="onStartTap()"></Button>
+
+    <StackLayout *ngIf="readNowCourses$ | async as readNowCourses">
+      <Label class="h2 m-b-10" text="Leer ahora (Redux)"></Label>
+      <Label
+        *ngIf="readNowCourses.length === 0"
+        class="course-meta m-b-10"
+        text="Aun no agregaste cursos desde la seccion Favoritos."
+      ></Label>
+
+      <StackLayout *ngFor="let course of readNowCourses" class="course-card">
+        <Label class="h2 m-b-5" [text]="course.title"></Label>
+        <Label class="course-meta" [text]="'Nivel: ' + course.level + ' | ' + course.duration"></Label>
+      </StackLayout>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

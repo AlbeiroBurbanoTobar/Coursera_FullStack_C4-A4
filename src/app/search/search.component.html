@@ -1,0 +1,63 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Busqueda de cursos" colSpan="2"></Label>
+
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout rows="auto, *" class="page__content">
+  <StackLayout row="0" class="p-15">
+    <Label class="h2 m-b-5" text="Formulario de busqueda"></Label>
+    <TextField
+      #searchModel="ngModel"
+      name="searchQuery"
+      [(ngModel)]="searchQuery"
+      appSearchKeywordValidator="3"
+      hint="Escribe curso o tema (minimo 3 caracteres)"
+      class="input input-border m-b-5"
+    ></TextField>
+
+    <Label
+      *ngIf="searchModel.invalid && searchModel.dirty"
+      class="validation-error m-b-10"
+      text="Usa minimo 3 caracteres y evita simbolos especiales."
+    ></Label>
+
+    <FlexboxLayout justifyContent="space-between" alignItems="center" class="m-b-10">
+      <Button text="Buscar" class="btn btn-primary" (tap)="onSearchTap()"></Button>
+      <Button [text]="'Nivel: ' + selectedLevel" class="btn btn-outline" (tap)="onSelectLevel()"></Button>
+      <Button text="Limpiar" class="btn btn-outline" (tap)="clearSearch()"></Button>
+    </FlexboxLayout>
+
+    <Label class="course-meta" [text]="'Resultados: ' + courses.length"></Label>
+    <Label *ngIf="loading" class="course-meta" text="Buscando en API Express..."></Label>
+    <Label *ngIf="errorMessage" class="validation-error" [text]="errorMessage" textWrap="true"></Label>
+  </StackLayout>
+
+  <ListView row="1" [items]="courses" class="list-group" (itemTap)="onCourseTap($event)">
+    <ng-template let-course="item">
+      <GridLayout rows="auto, auto, auto" class="search-card">
+        <FlexboxLayout row="0" justifyContent="space-between" alignItems="center" class="m-b-5">
+          <Label class="h2 search-card__title" [text]="course.title"></Label>
+          <Label class="search-card__category" [text]="course.category"></Label>
+        </FlexboxLayout>
+
+        <FlexboxLayout row="1" justifyContent="space-between" alignItems="center" class="m-b-5">
+          <Label class="course-meta" [text]="'Nivel: ' + course.level + ' | ' + course.duration"></Label>
+          <Label
+            class="fas search-action-icon"
+            [class.search-action-icon--favorite]="course.favorite"
+            text="&#xf005;"
+            (tap)="onFavoriteTap(course, $event)"
+          ></Label>
+        </FlexboxLayout>
+
+        <FlexboxLayout row="2" flexWrap="wrap">
+          <Label *ngFor="let topic of course.topics" class="course-tag" [text]="topic"></Label>
+        </FlexboxLayout>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>
